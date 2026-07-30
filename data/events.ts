@@ -3,8 +3,18 @@ import { StaticImageData } from 'next/image';
 
 // 1. Import your event icons/images here
 import iconShineTank from '@/assets/think-tank.png';
-import iconDebate from '@/assets/arguing.png';
-import iconGroupDance from '@/assets/arguing.png';
+import iconDebate from '@/assets/debate-logo.png';
+import iconGroupDiscusion from '@/assets/GD.png';
+import iconOpen from '@/assets/open-your-mind.png';
+import iconMaths from '@/assets/math-icon.png';
+import iconQuiz from '@/assets/quiz.png';
+import iconRubics from '@/assets/rubicscola.png';
+import iconChess from '@/assets/icon-chess.png';
+import iconDance from '@/assets/icon-dance.png';
+import iconRock from '@/assets/icon-band.png';
+import iconDraw from '@/assets/icon-draw.png';
+import iconStar from '@/assets/star.png';
+
 // ... import the rest of your 12 icons here
 
 export interface EventDetails {
@@ -49,7 +59,6 @@ export const EVENT_DB: Record<string, EventDetails> = {
       "• Team Roles & Responsibilities– Member names and roles.",
       "• Roadmap– Steps/timeline for execution.",
       "• Impact & Future Scope– Benefits and long-term potential",
-
     ]
   },
   
@@ -61,8 +70,20 @@ export const EVENT_DB: Record<string, EventDetails> = {
     venue: '',
     min: 1,
     max: 2,
-    icon: iconShineTank,
-    rules: []
+    icon: iconDebate,
+    rules: [
+      "<strong>Eligibility:</strong>",
+      "• Middle SectionOnly",
+      "• MAXIMUM 2 STUDENTS FROM EACH SCHOOL",
+      "<strong>Format:</strong>",
+      "• Each student has to prepare for and against the topic both FOR ALL THE THREE ABOVE TOPICS",
+      "• First round will befor and against the Debate",
+      "• Final round will be rebuttal roundamong shortlisted students from 1 round",
+      "<strong>Topics:</strong>",
+      "• Whether social media should be banned for children below 16 yrs ",
+      "• Tourism causes more harm than good to local communities and environments",
+      "• Should the use of AI tools like ChatGPT be allowed in schools",
+    ]
   },
 
   'group-discussion': {
@@ -72,9 +93,20 @@ export const EVENT_DB: Record<string, EventDetails> = {
     time: '',
     venue: '',
     min: 1,
-    max: 6,
-    icon: iconShineTank,
-    rules: []
+    max: 2,
+    icon: iconGroupDiscusion,
+    rules: [
+      "<strong>Eligibility:</strong>",
+      "• Middle & SeniorSection Only",
+      "• Maximum-2 students from each school",
+      "<strong>Format:</strong>",
+      "• In the preliminary round we will have aGroup Discussionamong students",
+      "• Students shortlisted from Preliminary Roundwill have a group discussion in theFinal Round",
+      "• Topics of Group Discussion will be Given on spot",
+      "• Use of Electronic/Mobile/Tabs not allowed",
+      "<strong>Topics:</strong>",
+      "•  Students will be given 2 min on spot to prepare and the Group discussion will take place for 10 min ",
+    ]
   },
 
   'open-your-mind': {
@@ -85,8 +117,16 @@ export const EVENT_DB: Record<string, EventDetails> = {
     venue: '',
     min: 1,
     max: 4,
-    icon: iconShineTank,
-    rules: []
+    icon: iconOpen,
+    rules: [
+      "<strong>Eligibility:</strong>",
+      "• SeniorSection Only",
+      "• MAXIMUM 4 STUDENTS FROM EACH SCHOOL",
+      "<strong>Format:</strong>",
+      "• It'll be a “Picture Perception” round. A picture will be shown to the students for 1 min and they have to speak about it for 2 mins",
+      "• Final round will be a case study round among shortlisted students from first round.",
+      "• Use of Electronic/Mobile/Tabs not allowed and anyone found using will be disqualified",
+    ]
   },
 
   'mathematical-aptitude': {
@@ -95,11 +135,23 @@ export const EVENT_DB: Record<string, EventDetails> = {
     slug: 'mathematical-aptitude',
     time: '',
     venue: '',
-    min: 1,
-    max: 1,
-    icon: iconShineTank,
-    rules: []
+    min: 2,
+    max: 4,
+    icon: iconMaths,
+    rules: [
+      "<strong>Eligibility:</strong>",
+      "• Middle and SeniorSection both.",
+      "• MAXIMUM MIDDLE SECTION - 2 & SENIOR SECTION 2 STUDENTS FROM EACH SCHOOL",
+      "<strong>Format:</strong>",
+      "• There will be Preliminary MCQ round",
+      "• Shortlisted students from Preliminary round will have second and final roundwhich will be MCQ again.",
+      "• Use of Electronic/Mobile/Tabs not allowed",
+      "<strong>Topics:</strong>",
+      "• Students will be given 2 min on spot to prepare and the Group discussion will take place for 10 min",
+    ]
   },
+
+  // from hear the rules are dummy
 
   'quiz': {
     id: '06',
@@ -107,11 +159,20 @@ export const EVENT_DB: Record<string, EventDetails> = {
     slug: 'quiz',
     time: '',
     venue: '',
-    min: 2,
+    min: 1,
     max: 2,
-    icon: iconShineTank,
-    rules: []
+    icon: iconQuiz,
+    rules: [
+      "<strong>Eligibility:</strong>",
+      "• Middle and SeniorSection both.",
+      "• Maximum 1 Team Of 2 Members From Middle Abd 1 Team Of 2 Members From Senior Section From Each Schoo",
+      "<strong>Format:</strong>",
+      "• First round of elimination will be MCQ",
+      "• Second round will be played among shortlisted team from 1 round which will be conducted by quiz master",
+      "• Use of Electronic/Mobile/Tabs not allowed",
+    ]
   },
+
 
   'rubiks-cube': {
     id: '07',
@@ -121,8 +182,16 @@ export const EVENT_DB: Record<string, EventDetails> = {
     venue: '',
     min: 1,
     max: 1,
-    icon: iconShineTank,
-    rules: []
+    icon: iconRubics,
+    rules: [
+      "<strong>Eligibility:</strong>",
+      "• Middle and SeniorSection both.",
+      "• Maximum 1 Team Of 2 Members From Middle Abd 1 Team Of 2 Members From Senior Section From Each Schoo",
+      "<strong>Format:</strong>",
+      "• First round of elimination will be MCQ",
+      "• Second round will be played among shortlisted team from 1 round which will be conducted by quiz master",
+      "• Use of Electronic/Mobile/Tabs not allowed",
+    ]
   },
 
   'chess': {
@@ -133,8 +202,16 @@ export const EVENT_DB: Record<string, EventDetails> = {
     venue: '',
     min: 1,
     max: 1,
-    icon: iconShineTank,
-    rules: []
+    icon: iconChess,
+    rules: [
+      "<strong>Eligibility:</strong>",
+      "• Middle and SeniorSection both.",
+      "• Maximum 1 Team Of 2 Members From Middle Abd 1 Team Of 2 Members From Senior Section From Each Schoo",
+      "<strong>Format:</strong>",
+      "• First round of elimination will be MCQ",
+      "• Second round will be played among shortlisted team from 1 round which will be conducted by quiz master",
+      "• Use of Electronic/Mobile/Tabs not allowed",
+    ]
   },
 
   'group-dance': {
@@ -145,8 +222,16 @@ export const EVENT_DB: Record<string, EventDetails> = {
     venue: '',
     min: 4,
     max: 12,
-    icon: iconShineTank,
-    rules: []
+    icon: iconDance,
+    rules: [
+      "<strong>Eligibility:</strong>",
+      "• Middle and SeniorSection both.",
+      "• Maximum 1 Team Of 2 Members From Middle Abd 1 Team Of 2 Members From Senior Section From Each Schoo",
+      "<strong>Format:</strong>",
+      "• First round of elimination will be MCQ",
+      "• Second round will be played among shortlisted team from 1 round which will be conducted by quiz master",
+      "• Use of Electronic/Mobile/Tabs not allowed",
+    ]
   },
 
   'rock-the-band': {
@@ -157,8 +242,16 @@ export const EVENT_DB: Record<string, EventDetails> = {
     venue: '',
     min: 3,
     max: 8,
-    icon: iconShineTank,
-    rules: []
+    icon: iconRock,
+    rules: [
+      "<strong>Eligibility:</strong>",
+      "• Middle and SeniorSection both.",
+      "• Maximum 1 Team Of 2 Members From Middle Abd 1 Team Of 2 Members From Senior Section From Each Schoo",
+      "<strong>Format:</strong>",
+      "• First round of elimination will be MCQ",
+      "• Second round will be played among shortlisted team from 1 round which will be conducted by quiz master",
+      "• Use of Electronic/Mobile/Tabs not allowed",
+    ]
   },
 
   'drawing': {
@@ -169,8 +262,16 @@ export const EVENT_DB: Record<string, EventDetails> = {
     venue: '',
     min: 1,
     max: 1,
-    icon: iconShineTank,
-    rules: []
+    icon: iconDraw,
+    rules: [
+      "<strong>Eligibility:</strong>",
+      "• Middle and SeniorSection both.",
+      "• Maximum 1 Team Of 2 Members From Middle Abd 1 Team Of 2 Members From Senior Section From Each Schoo",
+      "<strong>Format:</strong>",
+      "• First round of elimination will be MCQ",
+      "• Second round will be played among shortlisted team from 1 round which will be conducted by quiz master",
+      "• Use of Electronic/Mobile/Tabs not allowed",
+    ]
   },
 
   'secret-super-star': {
@@ -181,7 +282,15 @@ export const EVENT_DB: Record<string, EventDetails> = {
     venue: '',
     min: 1,
     max: 1,
-    icon: iconShineTank,
-    rules: []
+    icon: iconStar,
+    rules: [
+      "<strong>Eligibility:</strong>",
+      "• Middle and SeniorSection both.",
+      "• Maximum 1 Team Of 2 Members From Middle Abd 1 Team Of 2 Members From Senior Section From Each Schoo",
+      "<strong>Format:</strong>",
+      "• First round of elimination will be MCQ",
+      "• Second round will be played among shortlisted team from 1 round which will be conducted by quiz master",
+      "• Use of Electronic/Mobile/Tabs not allowed",
+    ]
   }
 };
