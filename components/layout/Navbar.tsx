@@ -8,10 +8,11 @@ import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 
 // Asset Imports
-import shineLogo from "@/assets/shinelogo.png";
+import shineLogo from "@/assets/shinenew1.png";
 
 export const Navbar = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isMobileEventsOpen, setIsMobileEventsOpen] = useState(false); // Added state for mobile dropdown
   const [isEnglish, setIsEnglish] = useState(true);
   const router = useRouter(); 
   
@@ -82,7 +83,7 @@ export const Navbar = () => {
         <div className="hidden lg:flex flex-1 items-center gap-8 text-sm font-bold tracking-widest text-white uppercase h-full">
           <Link href="/" className="hover:text-gray-300 transition-colors">Home</Link>
           {/* UPDATED: Changed to anchor link /#rules */}
-          <Link href="/#rules" className="hover:text-gray-300 transition-colors">Rule & Regulations</Link>
+          <Link href="/rules" className="hover:text-gray-300 transition-colors">Rule & Regulations</Link>
           
           {userId && (
             <Link href="/dashboard" className="text-[#D4AF37] hover:text-[#eab308] transition-colors">Dashboard</Link>
@@ -129,7 +130,7 @@ export const Navbar = () => {
         {/* DESKTOP: Right Navigation Links */}
         <div className="hidden lg:flex flex-1 items-center justify-end gap-6 text-sm font-bold tracking-widest text-white uppercase">
           <Link href="/timetable" className="hover:text-gray-300 transition-colors whitespace-nowrap">Time Table</Link>
-          <Link href="/about" className="hover:text-gray-300 transition-colors whitespace-nowrap">About Us</Link>
+          
           
           {userId ? (
             <button onClick={handleLogout} className="text-[#ef4444] hover:text-[#f87171] transition-colors whitespace-nowrap uppercase font-bold tracking-widest">
@@ -177,10 +178,45 @@ export const Navbar = () => {
             )}
 
             {/* UPDATED: Changed to anchor link /#rules */}
-            <Link href="/#rules" onClick={() => setIsMobileMenuOpen(false)} className="text-white font-bold tracking-widest uppercase text-lg">Event Rules</Link>
-            <Link href="/events" onClick={() => setIsMobileMenuOpen(false)} className={`${goldGradientText} font-bold tracking-widest uppercase text-lg`}>Events</Link>
+            <Link href="/rules" onClick={() => setIsMobileMenuOpen(false)} className="text-white font-bold tracking-widest uppercase text-lg">Event Rules</Link>
+            
+            {/* MOBILE EVENTS DROPDOWN */}
+            <div className="flex flex-col items-center w-full">
+              <button 
+                onClick={() => setIsMobileEventsOpen(!isMobileEventsOpen)}
+                className={`${goldGradientText} font-bold tracking-widest uppercase text-lg flex items-center gap-2`}
+              >
+                Events
+                <svg className={`w-5 h-5 text-[#BF953F] transition-transform duration-300 ${isMobileEventsOpen ? 'rotate-180' : ''}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M19 9l-7 7-7-7" />
+                </svg>
+              </button>
+              
+              <AnimatePresence>
+                {isMobileEventsOpen && (
+                  <motion.div
+                    initial={{ height: 0, opacity: 0 }}
+                    animate={{ height: "auto", opacity: 1, marginTop: 16 }}
+                    exit={{ height: 0, opacity: 0, marginTop: 0 }}
+                    className="flex flex-col items-center gap-4 overflow-hidden w-full"
+                  >
+                    {eventOptions.map((opt, idx) => (
+                      <Link 
+                        key={idx} 
+                        href={`/register/${opt.slug}`} 
+                        onClick={() => { setIsMobileMenuOpen(false); setIsMobileEventsOpen(false); }}
+                        className="text-zinc-300 font-bold tracking-wide uppercase text-sm hover:text-[#D4AF37] transition-colors"
+                      >
+                        {opt.name}
+                      </Link>
+                    ))}
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+
             <Link href="/timetable" onClick={() => setIsMobileMenuOpen(false)} className="text-white font-bold tracking-widest uppercase text-lg">Time Table</Link>
-            <Link href="/about" onClick={() => setIsMobileMenuOpen(false)} className="text-white font-bold tracking-widest uppercase text-lg">About Us</Link>
+            {/* About Us Link has been removed here as requested */}
             
             {userId ? (
               <button onClick={handleLogout} className="text-lg text-[#ef4444] font-bold uppercase tracking-widest mt-2">Logout</button>

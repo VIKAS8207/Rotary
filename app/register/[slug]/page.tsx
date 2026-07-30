@@ -1,12 +1,12 @@
 // src/app/register/[slug]/page.tsx
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect } from 'react';
 import { useRouter, useParams } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import Link from 'next/link';
 import Image from 'next/image';
-import { Clock, MapPin, Users, AlertTriangle, CheckCircle2, Plus, Trash2, BookOpen, AlertCircle, Lock, ChevronDown, ChevronUp, User } from 'lucide-react';
+import { Clock, MapPin, Users, CheckCircle2, Plus, Trash2, BookOpen, AlertCircle, Lock, ChevronDown, X } from 'lucide-react';
 import { Loader } from '@/components/animations/Loader';
 
 // 1. Import your central data file
@@ -23,7 +23,7 @@ interface Participant {
   email: string;
 }
 
-// --- NEW: Custom Modern Dropdown Component ---
+// Custom Modern Dropdown Component
 const CustomClassSelect = ({ value, onChange }: { value: string; onChange: (val: string) => void }) => {
   const [isOpen, setIsOpen] = useState(false);
   const classes = ["VI", "VII", "VIII", "IX", "X", "XI", "XII"];
@@ -33,7 +33,6 @@ const CustomClassSelect = ({ value, onChange }: { value: string; onChange: (val:
       className="relative w-full"
       tabIndex={0} 
       onBlur={(e) => {
-        // Close dropdown if clicked outside
         if (!e.currentTarget.contains(e.relatedTarget)) setIsOpen(false);
       }}
     >
@@ -86,13 +85,9 @@ export default function RegisterEventPage() {
   const [eventDetails, setEventDetails] = useState<any>(null); 
   const [participants, setParticipants] = useState<Participant[]>([]);
   
-  // Rules Verification State
-  const [isRulesOpen, setIsRulesOpen] = useState(false);
-  const [hasScrolledToBottom, setHasScrolledToBottom] = useState(false);
+  // Form & Rules State
+  const [isRulesModalOpen, setIsRulesModalOpen] = useState(false);
   const [agreedToRules, setAgreedToRules] = useState(false);
-  const rulesContainerRef = useRef<HTMLDivElement>(null);
-
-  // Form State
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
 
@@ -109,7 +104,8 @@ export default function RegisterEventPage() {
       const details = EVENT_DB[slug];
       setEventDetails(details);
       
-      const initialParticipants = Array.from({ length: details.min }).map(() => ({
+      // CHANGE 2: Generate the MAXIMUM number of participants by default
+      const initialParticipants = Array.from({ length: details.max }).map(() => ({
         rollNo: '', name: '', class: '', mobile: '', email: ''
       }));
       setParticipants(initialParticipants);
@@ -119,29 +115,6 @@ export default function RegisterEventPage() {
     
     setIsLoading(false);
   }, [slug, router]);
-
-  useEffect(() => {
-    if (isRulesOpen && rulesContainerRef.current) {
-      const { scrollHeight, clientHeight } = rulesContainerRef.current;
-      if (scrollHeight <= clientHeight + 10) {
-        setHasScrolledToBottom(true);
-      }
-    }
-  }, [isRulesOpen, eventDetails]);
-
-  const handleRulesScroll = (e: React.UIEvent<HTMLDivElement>) => {
-    const { scrollTop, scrollHeight, clientHeight } = e.currentTarget;
-    if (scrollTop + clientHeight >= scrollHeight - 5) {
-      setHasScrolledToBottom(true);
-    }
-  };
-
-  const handleCheckboxChange = (checked: boolean) => {
-    setAgreedToRules(checked);
-    if (checked) {
-      setTimeout(() => { setIsRulesOpen(false); }, 400); 
-    }
-  };
 
   const handleAddParticipant = () => {
     if (participants.length < eventDetails.max) {
@@ -166,7 +139,7 @@ export default function RegisterEventPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!agreedToRules) {
-      alert("You must read and agree to the Rules & Regulations before submitting.");
+      alert("Please confirm you have read the Rules & Regulations before submitting.");
       return;
     }
 
@@ -213,23 +186,74 @@ export default function RegisterEventPage() {
       <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#D4AF37]/5 rounded-full blur-[100px] pointer-events-none" />
       <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-[#0F0E2E]/5 rounded-full blur-[100px] pointer-events-none" />
 
+      {/* --- CHANGE 1 & 4: RULES MODAL POPUP --- */}
+      <AnimatePresence>
+        {isRulesModalOpen && (
+          <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 bg-[#050505]/60 backdrop-blur-sm">
+            <motion.div 
+              initial={{ opacity: 0, scale: 0.95, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 20 }}
+              className="bg-white w-full max-w-3xl max-h-[85vh] rounded-3xl shadow-2xl flex flex-col overflow-hidden border border-zinc-200"
+            >
+              {/* Modal Header */}
+              <div className="bg-[#0F0E2E] px-6 py-5 flex items-center justify-between shrink-0">
+                <h3 className="text-xl font-black text-white uppercase flex items-center gap-3 tracking-widest">
+                  <BookOpen className="w-6 h-6 text-[#D4AF37]" /> Official Guidelines
+                </h3>
+                <button 
+                  onClick={() => setIsRulesModalOpen(false)}
+                  className="text-zinc-400 hover:text-white transition-colors bg-white/10 hover:bg-white/20 p-2 rounded-full"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+
+              {/* Modal Scrollable Content */}
+              <div className="p-6 md:p-10 overflow-y-auto bg-zinc-50 flex-1">
+                <div className="max-w-2xl mx-auto space-y-6">
+                  {eventDetails.rules.map((rule: string, idx: number) => (
+                    <div key={idx} className="flex items-start gap-4">
+                      <div 
+                        className="text-zinc-700 font-medium text-lg leading-relaxed flex-1"
+                        dangerouslySetInnerHTML={{ __html: rule }} 
+                      />
+                    </div>
+                  ))}
+                  <div className="pt-16 pb-4 text-center">
+                    <div className="w-16 h-1 bg-zinc-200 mx-auto mb-4" />
+                    <p className="text-sm font-bold text-zinc-400 uppercase tracking-widest">End of Document</p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Modal Footer */}
+              <div className="p-6 border-t border-zinc-200 bg-white shrink-0 flex justify-end">
+                <button 
+                  onClick={() => setIsRulesModalOpen(false)}
+                  className="bg-[#050505] text-white px-8 py-3 rounded-xl font-bold uppercase tracking-widest text-sm hover:bg-[#D4AF37] hover:text-[#050505] transition-colors"
+                >
+                  Close & Return
+                </button>
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
+
       <div className="max-w-7xl mx-auto relative z-10">
         
-        {/* --- CHANGE 1: UPDATED HEADER LAYOUT --- */}
+        {/* Header Layout */}
         <div className="mb-10 flex flex-col md:flex-row md:items-center justify-between gap-6 border-b-2 border-zinc-200 pb-8">
-          
           <div className="flex items-center gap-5 md:gap-8">
-            {/* Square Image Box */}
-            <div className="w-24 h-24 md:w-32 md:h-32 rounded-3xl bg-white shadow-lg border border-zinc-100 flex items-center justify-center shrink-0 overflow-hidden relative">
+            <div className="w-24 h-26 md:w-32 md:h-36 rounded-3xl bg-white shadow-lg border border-zinc-100 flex items-center justify-center shrink-0 overflow-hidden relative">
               <Image 
                 src={eventDetails.icon || fallbackIcon} 
                 alt={eventDetails.name} 
                 fill 
-                className="object-cover " 
+                className="object-cover" 
               />
             </div>
-            
-            {/* Texts */}
             <div>
               <span className="text-zinc-500 font-bold uppercase tracking-widest text-xs md:text-sm mb-2 block">
                 Coordinator: <span className="text-[#050505]">{schoolId}</span>
@@ -240,15 +264,13 @@ export default function RegisterEventPage() {
             </div>
           </div>
 
-          {/* Change Event Button aligned to right */}
           <Link href="/#events" className="text-sm font-black text-[#D4AF37] hover:text-[#0F0E2E] transition-colors uppercase tracking-widest bg-white border border-zinc-200 px-6 py-3 rounded-full shadow-sm text-center">
             &larr; Change Event
           </Link>
-          
         </div>
 
         {/* Mandatory Important Details Banner */}
-        <div className="bg-[#FFF4E6] border-l-[6px] border-[#E32626] rounded-r-2xl shadow-sm mb-8 p-6 md:p-8 flex flex-col gap-6 relative overflow-hidden">
+        <div className="bg-[#FFF4E6] border-l-[6px] border-[#E32626] rounded-r-2xl shadow-sm mb-10 p-6 md:p-8 flex flex-col gap-6 relative overflow-hidden">
           <div className="flex items-center gap-3 text-[#E32626]">
             <AlertCircle className="w-7 h-7" />
             <h3 className="text-xl font-black uppercase tracking-widest">Mandatory Event Details</h3>
@@ -278,92 +300,7 @@ export default function RegisterEventPage() {
           </div>
         </div>
 
-        {/* Scroll-to-unlock Rules Accordion */}
-        {eventDetails.rules && eventDetails.rules.length > 0 && (
-          <div className={`bg-white rounded-2xl border ${agreedToRules ? 'border-[#10b981]/40 shadow-[0_0_15px_rgba(16,185,129,0.1)]' : 'border-zinc-200 shadow-sm'} mb-10 overflow-hidden flex flex-col transition-all duration-300`}>
-            
-            <div 
-              onClick={() => setIsRulesOpen(!isRulesOpen)}
-              className="bg-[#0F0E2E] px-6 py-5 flex items-center justify-between cursor-pointer hover:bg-[#1a184a] transition-colors"
-            >
-              <h3 className="text-lg font-black text-white uppercase flex items-center gap-3 tracking-widest">
-                <BookOpen className="w-5 h-5 text-[#D4AF37]" /> Rules & Regulations Document
-              </h3>
-              
-              <div className="flex items-center gap-4">
-                {agreedToRules ? (
-                  <span className="text-xs font-bold text-[#10b981] uppercase tracking-widest flex items-center gap-1 bg-[#10b981]/10 px-3 py-1.5 rounded">
-                    <CheckCircle2 className="w-4 h-4" /> Agreed & Verified
-                  </span>
-                ) : (
-                  <span className={`text-xs font-bold uppercase tracking-widest px-3 py-1.5 rounded ${isRulesOpen ? 'text-zinc-300 bg-zinc-800' : 'text-[#0F0E2E] bg-[#D4AF37] animate-pulse'}`}>
-                    {isRulesOpen ? 'Scroll Down' : 'Click to Read'}
-                  </span>
-                )}
-                {isRulesOpen ? <ChevronUp className="w-6 h-6 text-white" /> : <ChevronDown className="w-6 h-6 text-white" />}
-              </div>
-            </div>
-
-            <AnimatePresence>
-              {isRulesOpen && (
-                <motion.div
-                  initial={{ height: 0, opacity: 0 }}
-                  animate={{ height: 'auto', opacity: 1 }}
-                  exit={{ height: 0, opacity: 0 }}
-                  className="border-t border-zinc-200"
-                >
-                  <div 
-                    ref={rulesContainerRef}
-                    onScroll={handleRulesScroll}
-                    className="p-8 md:p-12 max-h-[60vh] overflow-y-auto bg-zinc-50"
-                  >
-                    <div className="max-w-4xl mx-auto space-y-6">
-                      <h4 className="text-2xl font-black text-[#050505] uppercase tracking-tight mb-8 pb-4 border-b-2 border-zinc-200">
-                        Official Guidelines
-                      </h4>
-                      {eventDetails.rules.map((rule: string, idx: number) => (
-                        <div key={idx} className="flex items-start gap-4">
-                          <div 
-                            className="text-zinc-700 font-medium text-lg leading-relaxed flex-1"
-                            dangerouslySetInnerHTML={{ __html: rule }} 
-                          />
-                        </div>
-                      ))}
-                      <div className="pt-5 pb-8 text-center">
-                        <div className="w-16 h-1 bg-zinc-200 mx-auto mb-4" />
-                        <p className="text-sm font-bold text-zinc-400 uppercase tracking-widest">End of Document</p>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className={`p-6 border-t border-zinc-200 transition-colors duration-500 ${hasScrolledToBottom ? 'bg-green-50/50' : 'bg-white'}`}>
-                    <label className={`flex items-center gap-4 w-fit mx-auto ${!hasScrolledToBottom ? 'opacity-40 cursor-not-allowed' : 'cursor-pointer group'}`}>
-                      <div className="relative flex items-center">
-                        <input 
-                          type="checkbox" 
-                          disabled={!hasScrolledToBottom}
-                          checked={agreedToRules}
-                          onChange={(e) => handleCheckboxChange(e.target.checked)}
-                          className="w-7 h-7 accent-[#D4AF37] cursor-pointer disabled:cursor-not-allowed" 
-                        />
-                        {!hasScrolledToBottom && (
-                          <div className="absolute inset-0 flex items-center justify-center bg-zinc-200 rounded">
-                            <Lock className="w-4 h-4 text-zinc-400" />
-                          </div>
-                        )}
-                      </div>
-                      <span className={`text-base font-bold uppercase tracking-wide ${hasScrolledToBottom ? 'text-[#050505] group-hover:text-[#D4AF37] transition-colors' : 'text-zinc-500'}`}>
-                        I have thoroughly read and agree to abide by the rules above.
-                      </span>
-                    </label>
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
-        )}
-
-        {/* --- CHANGE 3: MOBILE-FRIENDLY FORM CARDS --- */}
+        {/* Form Registration */}
         <form onSubmit={handleSubmit} className="bg-transparent">
           
           <div className="flex items-center justify-between mb-6 px-2">
@@ -409,12 +346,13 @@ export default function RegisterEventPage() {
                   {/* Form Grid */}
                   <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                     
+                    {/* CHANGE 3: Label updated to "School ID Number" */}
                     <div className="flex flex-col gap-2">
-                      <label className="text-xs font-bold text-zinc-500 uppercase tracking-widest">Roll Number</label>
+                      <label className="text-xs font-bold text-zinc-500 uppercase tracking-widest">School ID Number</label>
                       <input 
                         type="text" required value={p.rollNo} 
                         onChange={(e) => handleUpdateParticipant(index, 'rollNo', e.target.value)} 
-                        placeholder="e.g. 1042" 
+                        placeholder="e.g. STU-1042" 
                         className="w-full bg-zinc-50 border border-zinc-200 rounded-xl px-4 py-3 text-[#050505] font-bold focus:outline-none focus:border-[#D4AF37] focus:ring-2 focus:ring-[#D4AF37]/20 transition-all" 
                       />
                     </div>
@@ -431,7 +369,6 @@ export default function RegisterEventPage() {
 
                     <div className="flex flex-col gap-2">
                       <label className="text-xs font-bold text-zinc-500 uppercase tracking-widest">Class</label>
-                      {/* Change 2 Applied Here */}
                       <CustomClassSelect 
                         value={p.class} 
                         onChange={(val) => handleUpdateParticipant(index, 'class', val)} 
@@ -479,27 +416,48 @@ export default function RegisterEventPage() {
             )}
           </div>
 
-          {/* Form Submit Footer */}
-          <div className="mt-10 bg-white rounded-3xl p-6 border border-zinc-200 shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">
-            <div className="flex items-start gap-3 text-zinc-500 text-sm max-w-lg bg-zinc-50 p-4 rounded-xl border border-zinc-100">
-              <AlertTriangle className="w-5 h-5 text-amber-500 shrink-0" />
-              <p className="leading-relaxed font-medium">
-                System validates overlapping events automatically. Warning will be shown if a clash is detected before submission.
+          {/* --- CHANGE 1: REVISED SUBMIT FOOTER WITH RULES LINK --- */}
+          <div className="mt-10 bg-white rounded-3xl p-6 md:p-8 border border-zinc-200 shadow-xl flex flex-col lg:flex-row items-center justify-between gap-8">
+            
+            {/* Rules Checkbox Area */}
+            <label className="flex items-start md:items-center gap-4 cursor-pointer group max-w-2xl">
+              <div className="relative flex items-center mt-1 md:mt-0 shrink-0">
+                <input 
+                  type="checkbox" 
+                  checked={agreedToRules}
+                  onChange={(e) => setAgreedToRules(e.target.checked)}
+                  className="w-7 h-7 accent-[#D4AF37] cursor-pointer border-2 border-zinc-300 rounded-md" 
+                />
+              </div>
+              <p className="text-sm md:text-base text-zinc-600 font-medium leading-relaxed">
+                I confirm that I have reviewed the{' '}
+                <button 
+                  type="button"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    setIsRulesModalOpen(true);
+                  }}
+                  className="text-[#D4AF37] font-bold underline underline-offset-2 hover:text-[#050505] transition-colors"
+                >
+                  Rules & Regulations Document
+                </button>
+                . I also understand that the system automatically validates overlapping events.
               </p>
-            </div>
+            </label>
 
+            {/* Submit Button */}
             <button 
               type="submit"
               disabled={isSubmitting || !agreedToRules}
-              className={`relative overflow-hidden w-full md:w-auto bg-gradient-to-r from-[#BF953F] via-[#FCF6BA] to-[#B38728] text-black px-12 py-5 rounded-2xl font-black text-xl transition-all group whitespace-nowrap shadow-[0_10px_30px_rgba(212,175,55,0.3)] ${isSubmitting || !agreedToRules ? 'opacity-50 cursor-not-allowed grayscale-[50%]' : 'hover:scale-[1.02]'}`}
+              className={`relative overflow-hidden w-full lg:w-auto bg-gradient-to-r from-[#BF953F] via-[#FCF6BA] to-[#B38728] text-black px-12 py-5 rounded-2xl font-black text-xl transition-all group whitespace-nowrap shadow-[0_10px_30px_rgba(212,175,55,0.3)] ${isSubmitting || !agreedToRules ? 'opacity-50 cursor-not-allowed grayscale-[50%]' : 'hover:scale-[1.02]'}`}
             >
               <span className="relative z-10 flex items-center justify-center gap-3">
                 {!agreedToRules ? (
-                  <><Lock className="w-6 h-6" /> AGREE TO RULES TO SUBMIT</>
+                  <><Lock className="w-6 h-6" /> AGREE TO SUBMIT</>
                 ) : isSubmitting ? (
                   'PROCESSING...'
                 ) : (
-                  'SUBMIT REGISTRATION'
+                  'CONFIRM REGISTRATION'
                 )}
               </span>
               {!isSubmitting && agreedToRules && (

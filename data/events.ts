@@ -2,18 +2,18 @@
 import { StaticImageData } from 'next/image';
 
 // 1. Import your event icons/images here
-import iconShineTank from '@/assets/think-tank.png';
-import iconDebate from '@/assets/debate-logo.png';
-import iconGroupDiscusion from '@/assets/GD.png';
-import iconOpen from '@/assets/open-your-mind.png';
-import iconMaths from '@/assets/math-icon.png';
-import iconQuiz from '@/assets/quiz.png';
-import iconRubics from '@/assets/rubicscola.png';
-import iconChess from '@/assets/icon-chess.png';
-import iconDance from '@/assets/icon-dance.png';
-import iconRock from '@/assets/icon-band.png';
-import iconDraw from '@/assets/icon-draw.png';
-import iconStar from '@/assets/star.png';
+import iconShineTank from '@/assets/drive-shine.png';
+import iconDebate from '@/assets/drive-debate.png';
+import iconGroupDiscusion from '@/assets/drive-group.png';
+import iconOpen from '@/assets/drive-open.png';
+import iconMaths from '@/assets/drive-math.png';
+import iconQuiz from '@/assets/drive-quiz.png';
+import iconRubics from '@/assets/drive-cube.png';
+import iconChess from '@/assets/drive-chess.png';
+import iconDance from '@/assets/drive-dance.png';
+import iconRock from '@/assets/drive-rock.png';
+import iconDraw from '@/assets/drive-draw.png';
+import iconStar from '@/assets/drive-star.png';
 
 // ... import the rest of your 12 icons here
 
