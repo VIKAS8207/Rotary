@@ -3,15 +3,10 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Paperclip } from 'lucide-react'; // Implemented Lucide React for the clip
 
-// Decorative placeholders for the scattered images (Update with your actual assets)
-import decor1 from '@/assets/chessboard.png';
-import decor6 from '@/assets/guitar.png';
-import decor2 from '@/assets/mic.png';
-import decor3 from '@/assets/price.png';
-import decor4 from '@/assets/pencil.png';
-import decor5 from '@/assets/math.png';
+// Import the character for the right side (Update with your actual character asset)
+import characterImg from '@/assets/girl-side.png';
 
-// --- NEW: 12 Event Icon Imports (Update these paths to match your actual files) ---
+// --- 12 Event Icon Imports ---
 import icon1 from '@/assets/brain.png';
 import icon2 from '@/assets/arguing.png';
 import icon3 from '@/assets/group-discussion.png';
@@ -43,116 +38,101 @@ export const EventIndex = () => {
   ];
 
   return (
-    <div className="relative w-full bg-[#FFF9F2] py-32 overflow-hidden flex justify-center">
+    <div className="relative w-full bg-[#FFF9F2] py-24 px-6 lg:px-12 xl:px-20 flex flex-col items-center overflow-hidden min-h-screen">
       
-      {/* --- SCATTERED DECORATIVE IMAGE CONTAINERS --- */}
-      
-      {/* Top Left - Chess */}
-      <div className="absolute top-10 left-[-2%] lg:left-4 w-32 h-32 md:w-[350px] md:h-[350px] -rotate-20  hover:opacity-100 transition-all duration-300 hover:scale-110 hover:-rotate-6 z-0 pointer-events-none">
-        <Image src={decor1} alt="Decoration 1" fill className="object-contain drop-shadow-2xl" />
-      </div>
-
-      {/* Bottom Left - guitar */}
-      <div className="absolute top-150 left-[-5%] lg:left-58 w-24 h-24 md:w-[340px] md:h-[340px] rotate-12  hover:opacity-100 transition-all duration-300 hover:scale-110 hover:rotate-0 z-21 pointer-events-none">
-        <Image src={decor6} alt="Decoration 2" fill className="object-contain drop-shadow-2xl" />
-      </div>
-      
-      {/* Bottom Left - Mic */}
-      <div className="absolute bottom-20 left-[-5%] lg:left-10 w-24 h-24 md:w-[280px] md:h-[280px] rotate-12  hover:opacity-100 transition-all duration-300 hover:scale-110 hover:rotate-0 z-0 pointer-events-none">
-        <Image src={decor2} alt="Decoration 2" fill className="object-contain drop-shadow-2xl" />
-      </div>
-      
-      {/* Middle Right - Price */}
-      <div className="absolute top-1/2 -translate-y-1/2 right-[-5%] lg:right-[-5%] w-32 h-32 md:w-[450px] md:h-[450px] -rotate-6 opacity-90 hover:opacity-100 transition-all duration-300 hover:scale-110 hover:rotate-0 z-0 pointer-events-none">
-        <Image src={decor3} alt="Decoration 3" fill className="object-contain drop-shadow-2xl" />
-      </div>
-      
-      {/* Top Right - Pencil */}
-      <div className="absolute top-16 right-[-2%] lg:right-80 w-20 h-20 md:w-[240px] md:h-[240px] rotate-12 hover:opacity-100 transition-all duration-300 hover:scale-110 hover:rotate-2 z-21 pointer-events-none">
-        <Image src={decor4} alt="Decoration 4" fill className="object-contain drop-shadow-2xl" />
-      </div>
-      
-      {/* Bottom Right - Math */}
-      <div className="absolute bottom-10 right-[-5%] lg:right-50 w-32 h-32 md:w-[260px] md:h-[260px] rotate-[40deg]  hover:opacity-100 transition-all duration-300 hover:scale-110 hover:rotate-6 z-0 pointer-events-none">
-        <Image src={decor5} alt="Decoration 5" fill className="object-contain drop-shadow-2xl" />
-      </div>
-
-      {/* --- MAIN INDEX CONTENT --- */}
-      <div className="relative z-10 max-w-4xl w-full px-6 flex flex-col items-center">
-        
-        {/* Heading */}
-        <h2 className="text-4xl md:text-5xl font-black text-[#e69806] mb-4 text-center tracking-wide">
+      {/* --- CHANGE 1: HEADING CENTERED AT THE TOP --- */}
+      <div className="relative z-20 flex flex-col items-center w-full mb-12">
+        <h2 className="text-4xl md:text-5xl font-black text-[#e69806] mb-4 tracking-wide text-center">
           INDEX
         </h2>
         
-        {/* Diamond Ornament */}
-        <div className="flex items-center gap-2 mb-10 opacity-70">
+        {/* Diamond Ornament Centered */}
+        <div className="flex items-center gap-2 opacity-70 justify-center">
           <div className="h-[1px] w-16 bg-[#e69806]"></div>
           <div className="w-2.5 h-2.5 rotate-45 bg-[#e69806]"></div>
           <div className="h-[1px] w-16 bg-[#e69806]"></div>
         </div>
+      </div>
 
-        {/* PAPER NOTE CONTAINER */}
-        <div className="relative w-full bg-[#FFFCF8] rounded-sm shadow-[0_20px_50px_rgba(0,0,0,0.15)] border border-zinc-200 mt-4">
-          
-          {/* Lucide Paperclip Icon */}
-          <div className="absolute -top-8 left-1/2 -translate-x-1/2 z-20 drop-shadow-md">
-            <Paperclip className="w-14 h-14 text-zinc-400 -rotate-12" strokeWidth={1.5} />
-          </div>
+      {/* --- CHANGE 2 & 3: GRID LAYOUT FOR ADJACENT, EQUAL HEIGHT CONTENT --- */}
+      <div className="relative z-20 max-w-7xl w-full grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-stretch">
+        
+        {/* LEFT COLUMN: PAPER NOTE CONTAINER */}
+        <div className="w-full flex flex-col justify-center">
+          <div className="relative w-full bg-[#FFFCF8] rounded-sm shadow-[0_20px_50px_rgba(0,0,0,0.15)] border border-zinc-200">
+            
+            {/* Lucide Paperclip Icon */}
+            <div className="absolute -top-8 left-1/2 -translate-x-1/2 z-20 drop-shadow-md">
+              <Paperclip className="w-14 h-14 text-zinc-400 -rotate-12" strokeWidth={1.5} />
+            </div>
 
-          {/* Table Header (Styled like the top of a document) */}
-          <div className="flex items-center bg-[#0F0E2E] text-white py-5 px-8 font-bold text-lg rounded-t-sm">
-            <div className="w-16">No.</div>
-            <div className="flex-1 text-[#eab308]">Event Name</div>
-            <div className="w-24 text-right">Register</div>
-          </div>
+            {/* Table Header */}
+            <div className="flex items-center bg-[#0F0E2E] text-white py-5 px-8 font-bold text-lg rounded-t-sm">
+              <div className="w-16">No.</div>
+              <div className="flex-1 text-[#eab308]">Event Name</div>
+              <div className="w-24 text-right hidden sm:block">Register</div>
+            </div>
 
-          {/* Table Rows (The lined paper effect) */}
-          <div className="flex flex-col pb-4">
-            {events.map((event) => (
-              <Link 
-                href={`/register/${event.slug}`} 
-                key={event.id}
-                className="group flex items-center py-4 px-8 transition-all duration-300 border-b border-zinc-200 hover:bg-[#FFF4E6]"
-              >
-                {/* ID Number */}
-                <div className="w-16 text-zinc-400 font-bold text-lg group-hover:text-[#D4AF37] transition-colors">
-                  {event.id}
-                </div>
-
-                {/* Event Icon Container */}
-                <div className="w-10 h-10 relative mr-4 shrink-0 bg-transparent group-hover:scale-110 transition-transform duration-300">
-                  <Image 
-                    src={event.icon} 
-                    alt={`${event.name} icon`} 
-                    fill 
-                    className="object-contain" 
-                  />
-                </div>
-                
-                {/* Event Name */}
-                <div className="flex-1 text-[#050505] font-black text-lg md:text-xl group-hover:text-[#e69806] transition-colors">
-                  {event.name}
-                </div>
-                
-                {/* Animated Arrow Button */}
-                <div className="w-24 flex justify-end">
-                  <div className="w-10 h-10 rounded-full bg-zinc-100 flex items-center justify-center group-hover:bg-[#D4AF37] transition-colors duration-300 shadow-sm group-hover:shadow-md">
-                    <svg 
-                      className="w-5 h-5 text-zinc-400 group-hover:text-white transform transition-all duration-300 group-hover:-rotate-45" 
-                      fill="none" 
-                      viewBox="0 0 24 24" 
-                      stroke="currentColor"
-                    >
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                    </svg>
+            {/* Table Rows */}
+            <div className="flex flex-col pb-4">
+              {events.map((event) => (
+                <Link 
+                  href={`/register/${event.slug}`} 
+                  key={event.id}
+                  className="group flex items-center py-4 px-6 sm:px-8 transition-all duration-300 border-b border-zinc-200 hover:bg-[#FFF4E6]"
+                >
+                  {/* ID Number */}
+                  <div className="w-12 sm:w-16 text-zinc-400 font-bold text-base sm:text-lg group-hover:text-[#D4AF37] transition-colors">
+                    {event.id}
                   </div>
-                </div>
-              </Link>
-            ))}
-          </div>
 
+                  {/* Event Icon Container */}
+                  <div className="w-8 h-8 sm:w-10 sm:h-10 relative mr-4 shrink-0 bg-transparent group-hover:scale-110 transition-transform duration-300">
+                    <Image 
+                      src={event.icon} 
+                      alt={`${event.name} icon`} 
+                      fill 
+                      className="object-contain" 
+                    />
+                  </div>
+                  
+                  {/* Event Name */}
+                  <div className="flex-1 text-[#050505] font-black text-base sm:text-lg md:text-xl group-hover:text-[#e69806] transition-colors line-clamp-1">
+                    {event.name}
+                  </div>
+                  
+                  {/* Animated Arrow Button */}
+                  <div className="w-16 sm:w-24 flex justify-end">
+                    <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-zinc-100 flex items-center justify-center group-hover:bg-[#D4AF37] transition-colors duration-300 shadow-sm group-hover:shadow-md">
+                      <svg 
+                        className="w-4 h-4 sm:w-5 sm:h-5 text-zinc-400 group-hover:text-white transform transition-all duration-300 group-hover:-rotate-45" 
+                        fill="none" 
+                        viewBox="0 0 24 24" 
+                        stroke="currentColor"
+                      >
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                      </svg>
+                    </div>
+                  </div>
+                </Link>
+              ))}
+            </div>
+
+          </div>
         </div>
+
+        {/* RIGHT COLUMN: CHARACTER IMAGE */}
+        {/* h-full and items-stretch on the grid guarantee this container matches the list height */}
+        <div className="hidden lg:block relative w-full h-full min-h-[600px] pointer-events-none">
+          <Image 
+            src={characterImg} 
+            alt="Event Character" 
+            fill 
+            // object-contain ensures the image scales to be as big as possible within the height of the list
+            className="object-contain object-bottom drop-shadow-2xl" 
+          />
+        </div>
+
       </div>
     </div>
   );
