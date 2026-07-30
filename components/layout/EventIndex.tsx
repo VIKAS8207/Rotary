@@ -11,20 +11,35 @@ import decor3 from '@/assets/price.png';
 import decor4 from '@/assets/pencil.png';
 import decor5 from '@/assets/math.png';
 
+// --- NEW: 12 Event Icon Imports (Update these paths to match your actual files) ---
+import icon1 from '@/assets/brain.png';
+import icon2 from '@/assets/arguing.png';
+import icon3 from '@/assets/group-discussion.png';
+import icon4 from '@/assets/mind.png';
+import icon5 from '@/assets/math-icon.png';
+import icon6 from '@/assets/quiz.png';
+import icon7 from '@/assets/cubelelo.png';
+import icon8 from '@/assets/chesslogo.png';
+import icon9 from '@/assets/dancing.png';
+import icon10 from '@/assets/electric-guitar.png';
+import icon11 from '@/assets/drawing.png';
+import icon12 from '@/assets/star.png';
+
 export const EventIndex = () => {
+  // Added the specific 'icon' property to each event object
   const events = [
-    { id: '01', name: 'Shine Tank', slug: 'shine-tank' },
-    { id: '02', name: 'Debate', slug: 'debate' },
-    { id: '03', name: 'Group Discussion', slug: 'group-discussion' },
-    { id: '04', name: 'Open Your Mind', slug: 'open-your-mind' },
-    { id: '05', name: 'Mathematical Aptitude', slug: 'mathematical-aptitude' },
-    { id: '06', name: 'Quiz', slug: 'quiz' },
-    { id: '07', name: "Rubik's Cube", slug: 'rubiks-cube' },
-    { id: '08', name: 'Chess', slug: 'chess' },
-    { id: '09', name: 'Group Dance', slug: 'group-dance' },
-    { id: '10', name: 'Rock The Band', slug: 'rock-the-band' },
-    { id: '11', name: 'Drawing', slug: 'drawing' },
-    { id: '12', name: 'Secret Super Star', slug: 'secret-super-star' },
+    { id: '01', name: 'Shine Tank', slug: 'shine-tank', icon: icon1 },
+    { id: '02', name: 'Debate', slug: 'debate', icon: icon2 },
+    { id: '03', name: 'Group Discussion', slug: 'group-discussion', icon: icon3 },
+    { id: '04', name: 'Open Your Mind', slug: 'open-your-mind', icon: icon4 },
+    { id: '05', name: 'Mathematical Aptitude', slug: 'mathematical-aptitude', icon: icon5 },
+    { id: '06', name: 'Quiz', slug: 'quiz', icon: icon6 },
+    { id: '07', name: "Rubik's Cube", slug: 'rubiks-cube', icon: icon7 },
+    { id: '08', name: 'Chess', slug: 'chess', icon: icon8 },
+    { id: '09', name: 'Group Dance', slug: 'group-dance', icon: icon9 },
+    { id: '10', name: 'Rock The Band', slug: 'rock-the-band', icon: icon10 },
+    { id: '11', name: 'Drawing', slug: 'drawing', icon: icon11 },
+    { id: '12', name: 'Secret Super Star', slug: 'secret-super-star', icon: icon12 },
   ];
 
   return (
@@ -94,7 +109,7 @@ export const EventIndex = () => {
 
           {/* Table Rows (The lined paper effect) */}
           <div className="flex flex-col pb-4">
-            {events.map((event, index) => (
+            {events.map((event) => (
               <Link 
                 href={`/register/${event.slug}`} 
                 key={event.id}
@@ -105,9 +120,14 @@ export const EventIndex = () => {
                   {event.id}
                 </div>
 
-                {/* Change 1: Invisible square image container before event name */}
-                <div className="w-10 h-10 relative mr-4 shrink-0 bg-transparent">
-                  {/* Add your <Image /> tag here later */}
+                {/* Event Icon Container */}
+                <div className="w-10 h-10 relative mr-4 shrink-0 bg-transparent group-hover:scale-110 transition-transform duration-300">
+                  <Image 
+                    src={event.icon} 
+                    alt={`${event.name} icon`} 
+                    fill 
+                    className="object-contain" 
+                  />
                 </div>
                 
                 {/* Event Name */}
@@ -119,7 +139,6 @@ export const EventIndex = () => {
                 <div className="w-24 flex justify-end">
                   <div className="w-10 h-10 rounded-full bg-zinc-100 flex items-center justify-center group-hover:bg-[#D4AF37] transition-colors duration-300 shadow-sm group-hover:shadow-md">
                     <svg 
-                      // Change 2: Hover rotation applied to 45 degrees up (-rotate-45) instead of translate-x-1
                       className="w-5 h-5 text-zinc-400 group-hover:text-white transform transition-all duration-300 group-hover:-rotate-45" 
                       fill="none" 
                       viewBox="0 0 24 24" 
