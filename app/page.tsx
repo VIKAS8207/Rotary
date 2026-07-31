@@ -51,8 +51,8 @@ export default function Home() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-              // Mobile & Desktop: Center vertically, split horizontally on large screens
-              className="sticky top-0 w-full min-h-[100dvh] bg-[#FAE8DF] overflow-hidden z-10 flex flex-col lg:flex-row items-center justify-center lg:justify-between" 
+              // RESTORED: fixed position to freeze background, and fixed height
+              className="fixed top-0 w-full h-[100dvh] bg-[#FAE8DF] overflow-hidden z-10 flex flex-col lg:flex-row items-center justify-center lg:justify-between" 
             >
               
               {/* BACKGROUND EFFECTS */}
@@ -95,8 +95,7 @@ export default function Home() {
               </div>
 
               {/* --- TOP/LEFT COLUMN: TEXT & LOGOS --- */}
-              {/* Items are now perfectly centered (items-center) on ALL screen sizes */}
-              <div className="relative z-20 w-full lg:w-7/12 flex flex-col items-center justify-center px-6 lg:px-0 lg:pl-16 xl:pl-24 h-full">
+              <div className="relative z-20 w-full lg:w-7/12 flex flex-col items-center justify-center px-6 lg:px-0 lg:pl-16 xl:pl-24 h-full mt-20">
                 
                 {/* Responsive Rotary Logo (Centered) */}
                 <div className="relative w-[220px] sm:w-[280px] lg:w-[380px] h-[60px] sm:h-[80px] mb-6 lg:mb-2">
@@ -150,7 +149,6 @@ export default function Home() {
               </div>
 
               {/* --- BOTTOM/RIGHT COLUMN: CHARACTER IMAGE --- */}
-              {/* hidden on mobile (hidden lg:block). Appears seamlessly on desktops. */}
               <div className="hidden lg:block absolute bottom-0 right-[-2%] w-[55vw] max-w-[850px] h-[90vh] z-10 pointer-events-none">
                 <div className="relative w-full h-full">
                   <Image 
@@ -166,7 +164,8 @@ export default function Home() {
             </motion.div>
 
             {/* LOWER CONTENT SECTIONS */}
-            <div className="relative z-20 w-full flex flex-col bg-[#FFF9F2] shadow-[0_-10px_40px_rgba(0,0,0,0.15)]">
+            {/* RESTORED: mt-[100dvh] forces this section to start exactly below the frozen hero screen */}
+            <div className="relative z-20 mt-[100dvh] w-full flex flex-col bg-[#FFF9F2] shadow-[0_-10px_40px_rgba(0,0,0,0.15)]">
               <EventDetails />
               <EventAssociations />
               <EventIndex />

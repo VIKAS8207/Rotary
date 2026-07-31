@@ -151,8 +151,6 @@ export const EVENT_DB: Record<string, EventDetails> = {
     ]
   },
 
-  // from hear the rules are dummy
-
   'quiz': {
     id: '06',
     name: 'Quiz',
@@ -180,17 +178,17 @@ export const EVENT_DB: Record<string, EventDetails> = {
     slug: 'rubiks-cube',
     time: '',
     venue: '',
-    min: 1,
-    max: 1,
+    min: 3,
+    max: 6,
     icon: iconRubics,
     rules: [
       "<strong>Eligibility:</strong>",
       "• Middle and SeniorSection both.",
-      "• Maximum 1 Team Of 2 Members From Middle Abd 1 Team Of 2 Members From Senior Section From Each Schoo",
+      "• Maximum Number Of Student From Each School Middle -3, Senior-3",
       "<strong>Format:</strong>",
-      "• First round of elimination will be MCQ",
-      "• Second round will be played among shortlisted team from 1 round which will be conducted by quiz master",
-      "• Use of Electronic/Mobile/Tabs not allowed",
+      "• 3x3 Cubes will be provided by us. Own cube not allowed.",
+      "• There will be 2 rounds, Elimination and Final.",
+      "• All round winners will be decided on timing criteria.",
     ]
   },
 
@@ -206,10 +204,11 @@ export const EVENT_DB: Record<string, EventDetails> = {
     rules: [
       "<strong>Eligibility:</strong>",
       "• Middle and SeniorSection both.",
-      "• Maximum 1 Team Of 2 Members From Middle Abd 1 Team Of 2 Members From Senior Section From Each Schoo",
+      "• Maximum Number Of Student From Each School Middle -3 & Senior - 3",
       "<strong>Format:</strong>",
-      "• First round of elimination will be MCQ",
-      "• Second round will be played among shortlisted team from 1 round which will be conducted by quiz master",
+      "• Games will be played as per international rules.",
+      "• It will be a knockout tournament.",
+      "• Arbiter's decision will be final.",
       "• Use of Electronic/Mobile/Tabs not allowed",
     ]
   },
@@ -226,11 +225,12 @@ export const EVENT_DB: Record<string, EventDetails> = {
     rules: [
       "<strong>Eligibility:</strong>",
       "• Middle and SeniorSection both.",
-      "• Maximum 1 Team Of 2 Members From Middle Abd 1 Team Of 2 Members From Senior Section From Each Schoo",
+      "• Maximum 1 Team Of Middle & 1 Team Of Senior Section From Each School. Max 14 Students In One Team",
       "<strong>Format:</strong>",
-      "• First round of elimination will be MCQ",
-      "• Second round will be played among shortlisted team from 1 round which will be conducted by quiz master",
-      "• Use of Electronic/Mobile/Tabs not allowed",
+      "• Maximum Time allowed: 3 Minutes For Each Group",
+      "• Negative marking in case time limit exceeds.",
+      "• All music/tracks/songs/presentations have to uploaded on the “Upload Media” section on the registration website link given above. Carry a copy on Pen Drive as a backup.",
+      "• Use of props that are considered dangerous, messy or could cause potential harm or disruptions such as dry colours, weapons, sharp objects, flower petals and materials which could leave residue on stage is strictly prohibited"
     ]
   },
 
@@ -241,16 +241,18 @@ export const EVENT_DB: Record<string, EventDetails> = {
     time: '',
     venue: '',
     min: 3,
-    max: 8,
+    max: 7,
     icon: iconRock,
     rules: [
       "<strong>Eligibility:</strong>",
       "• Middle and SeniorSection both.",
-      "• Maximum 1 Team Of 2 Members From Middle Abd 1 Team Of 2 Members From Senior Section From Each Schoo",
+      "• MAXIMUM 1 TEAM FROM EACH SCHOOL COMPRISING OF MIN 2 AND MAX 7 MEMBERS",
       "<strong>Format:</strong>",
-      "• First round of elimination will be MCQ",
-      "• Second round will be played among shortlisted team from 1 round which will be conducted by quiz master",
-      "• Use of Electronic/Mobile/Tabs not allowed",
+      "• Students have to bring their own musical instruments",
+      "• Time limit for each performance will 4 minutes.",
+      "• Band will be given additional time of 3 minutes to tune their instruments.",
+      "• Students must bring instruments which do not need extra time for tuning.",
+      "• Judgment will be given based on music, singing will be not considered for judgment. Vocals are not allowed in rock the band. It's purely instrumental prowess evaluation competition",
     ]
   },
 
@@ -261,16 +263,17 @@ export const EVENT_DB: Record<string, EventDetails> = {
     time: '',
     venue: '',
     min: 1,
-    max: 1,
+    max: 3,
     icon: iconDraw,
     rules: [
       "<strong>Eligibility:</strong>",
-      "• Middle and SeniorSection both.",
-      "• Maximum 1 Team Of 2 Members From Middle Abd 1 Team Of 2 Members From Senior Section From Each Schoo",
+      "• Middle Section Only",
+      "• Maximum Number Of Student From Each School Middle -3",
       "<strong>Format:</strong>",
-      "• First round of elimination will be MCQ",
-      "• Second round will be played among shortlisted team from 1 round which will be conducted by quiz master",
-      "• Use of Electronic/Mobile/Tabs not allowed",
+      "• Drawing sheet will be provided by the Organizers.",
+      "• Use of Oil, Water & Pastel colors only allowed.",
+      "• Students need to bring their own colors.",
+      "• Students need to bring their own colors.",
     ]
   },
 
@@ -286,11 +289,12 @@ export const EVENT_DB: Record<string, EventDetails> = {
     rules: [
       "<strong>Eligibility:</strong>",
       "• Middle and SeniorSection both.",
-      "• Maximum 1 Team Of 2 Members From Middle Abd 1 Team Of 2 Members From Senior Section From Each Schoo",
+      "• MAXIMUM NUMBER OF STUDENT FROM EACH SCHOOL SENIOR-1, MIDDLE -1",
       "<strong>Format:</strong>",
-      "• First round of elimination will be MCQ",
-      "• Second round will be played among shortlisted team from 1 round which will be conducted by quiz master",
-      "• Use of Electronic/Mobile/Tabs not allowed",
+      "• It is a solo singing competition only, no chorus is allowed.",
+      "• Students have to bring their own musical instrument/karaoke track for background music.",
+      "• Not required to upload media online.",
+      "• Max time limit of each performance will be 3 minutes",
     ]
   }
 };
