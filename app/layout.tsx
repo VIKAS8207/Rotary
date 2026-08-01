@@ -6,7 +6,7 @@ import "./globals.css";
 // Import our layout components
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
-import { ScrollToTop } from "@/components/layout/ScrollToTop"; // <-- 1. Import the new component
+
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -34,7 +34,7 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} flex flex-col min-h-screen antialiased bg-[#FAE8DF] text-white pt-20`}
       >
         {/* 2. Place it here. It will invisibly watch the route and scroll to top */}
-        <ScrollToTop /> 
+        
         
         {/* The Navbar mounts once and persists across all route changes */}
         <Navbar />
