@@ -2,14 +2,14 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { useRouter, useParams } from 'next/navigation';
+import { useRouter } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Clock, MapPin, Users, CheckCircle2, Plus, Trash2, BookOpen, AlertCircle, Lock, ChevronDown, X } from 'lucide-react';
 import { Loader } from '@/components/animations/Loader';
 
-// 1. Import your central data file
+// Import your central data file
 import { EVENT_DB } from '@/data/events';
 
 // Fallback image in case the event doesn't have an icon yet
@@ -74,10 +74,11 @@ const CustomClassSelect = ({ value, onChange }: { value: string; onChange: (val:
   );
 };
 
-export default function RegisterEventPage() {
+// BEST PRACTICE: Accept params as a prop directly in the page component
+export default function RegisterEventPage({ params }: { params: { slug: string } }) {
   const router = useRouter();
-  const params = useParams();
-  const slug = params.slug as string;
+  // Extract the slug directly from the props
+  const { slug } = params; 
   
   const [isLoading, setIsLoading] = useState(true);
   const [schoolId, setSchoolId] = useState<string | null>(null);
@@ -104,7 +105,6 @@ export default function RegisterEventPage() {
       const details = EVENT_DB[slug];
       setEventDetails(details);
       
-      // CHANGE 2: Generate the MAXIMUM number of participants by default
       const initialParticipants = Array.from({ length: details.max }).map(() => ({
         rollNo: '', name: '', class: '', mobile: '', email: ''
       }));
@@ -186,7 +186,7 @@ export default function RegisterEventPage() {
       <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#D4AF37]/5 rounded-full blur-[100px] pointer-events-none" />
       <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-[#0F0E2E]/5 rounded-full blur-[100px] pointer-events-none" />
 
-      {/* --- CHANGE 1 & 4: RULES MODAL POPUP --- */}
+      {/* RULES MODAL POPUP */}
       <AnimatePresence>
         {isRulesModalOpen && (
           <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 bg-[#050505]/60 backdrop-blur-sm">
@@ -346,7 +346,6 @@ export default function RegisterEventPage() {
                   {/* Form Grid */}
                   <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                     
-                    {/* CHANGE 3: Label updated to "School ID Number" */}
                     <div className="flex flex-col gap-2">
                       <label className="text-xs font-bold text-zinc-500 uppercase tracking-widest">School ID Number</label>
                       <input 
@@ -416,7 +415,7 @@ export default function RegisterEventPage() {
             )}
           </div>
 
-          {/* --- CHANGE 1: REVISED SUBMIT FOOTER WITH RULES LINK --- */}
+          {/* SUBMIT FOOTER WITH RULES LINK */}
           <div className="mt-10 bg-white rounded-3xl p-6 md:p-8 border border-zinc-200 shadow-xl flex flex-col lg:flex-row items-center justify-between gap-8">
             
             {/* Rules Checkbox Area */}
