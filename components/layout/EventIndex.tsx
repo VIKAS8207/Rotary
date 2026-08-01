@@ -79,7 +79,7 @@ export const EventIndex = () => {
             <div className="flex flex-col pb-4">
               {events.map((event) => (
                 <Link 
-                  href={`/register/${event.slug}`} 
+                  href={`/register?event=${event.slug}`} 
                   key={event.id}
                   className="group flex items-center py-4 px-6 sm:px-8 transition-all duration-300 border-b border-zinc-200 hover:bg-[#FFF4E6]"
                 >

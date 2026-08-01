@@ -337,7 +337,7 @@ export default function DashboardPage() {
                             <Eye className="w-5 h-5" />
                           </button>
                           <button 
-                            onClick={() => router.push(`/register/${reg.slug}`)}
+                            onClick={() => router.push(`/register?event=${reg.slug}`)}
                             title="Edit Entry" 
                             className="p-2 text-zinc-400 hover:text-[#D4AF37] hover:bg-[#FFF9F2] rounded-md transition-all"
                           >

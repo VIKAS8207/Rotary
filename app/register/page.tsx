@@ -1,15 +1,15 @@
-// src/app/register/[slug]/page.tsx
+// src/app/register/page.tsx
 'use client';
 
-import { useState, useEffect } from 'react';
-import { useRouter, useParams } from 'next/navigation';
+import { useState, useEffect, Suspense } from 'react';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Clock, MapPin, Users, CheckCircle2, Plus, Trash2, BookOpen, AlertCircle, Lock, ChevronDown, X } from 'lucide-react';
 import { Loader } from '@/components/animations/Loader';
 
-// 1. Import your central data file
+// Import your central data file
 import { EVENT_DB } from '@/data/events';
 
 // Fallback image in case the event doesn't have an icon yet
@@ -74,10 +74,11 @@ const CustomClassSelect = ({ value, onChange }: { value: string; onChange: (val:
   );
 };
 
-export default function RegisterEventPage() {
+// The main form logic, extracted so we can wrap it in Suspense
+function RegisterFormContent() {
   const router = useRouter();
-  const params = useParams();
-  const slug = params.slug as string;
+  const searchParams = useSearchParams();
+  const slug = searchParams.get('event'); // Grabs ?event=shine-tank from URL
   
   const [isLoading, setIsLoading] = useState(true);
   const [schoolId, setSchoolId] = useState<string | null>(null);
@@ -104,7 +105,6 @@ export default function RegisterEventPage() {
       const details = EVENT_DB[slug];
       setEventDetails(details);
       
-      // CHANGE 2: Generate the MAXIMUM number of participants by default
       const initialParticipants = Array.from({ length: details.max }).map(() => ({
         rollNo: '', name: '', class: '', mobile: '', email: ''
       }));
@@ -186,7 +186,7 @@ export default function RegisterEventPage() {
       <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#D4AF37]/5 rounded-full blur-[100px] pointer-events-none" />
       <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-[#0F0E2E]/5 rounded-full blur-[100px] pointer-events-none" />
 
-      {/* --- CHANGE 1 & 4: RULES MODAL POPUP --- */}
+      {/* RULES MODAL POPUP */}
       <AnimatePresence>
         {isRulesModalOpen && (
           <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 bg-[#050505]/60 backdrop-blur-sm">
@@ -196,7 +196,6 @@ export default function RegisterEventPage() {
               exit={{ opacity: 0, scale: 0.95, y: 20 }}
               className="bg-white w-full max-w-3xl max-h-[85vh] rounded-3xl shadow-2xl flex flex-col overflow-hidden border border-zinc-200"
             >
-              {/* Modal Header */}
               <div className="bg-[#0F0E2E] px-6 py-5 flex items-center justify-between shrink-0">
                 <h3 className="text-xl font-black text-white uppercase flex items-center gap-3 tracking-widest">
                   <BookOpen className="w-6 h-6 text-[#D4AF37]" /> Official Guidelines
@@ -209,7 +208,6 @@ export default function RegisterEventPage() {
                 </button>
               </div>
 
-              {/* Modal Scrollable Content */}
               <div className="p-6 md:p-10 overflow-y-auto bg-zinc-50 flex-1">
                 <div className="max-w-2xl mx-auto space-y-6">
                   {eventDetails.rules.map((rule: string, idx: number) => (
@@ -227,7 +225,6 @@ export default function RegisterEventPage() {
                 </div>
               </div>
 
-              {/* Modal Footer */}
               <div className="p-6 border-t border-zinc-200 bg-white shrink-0 flex justify-end">
                 <button 
                   onClick={() => setIsRulesModalOpen(false)}
@@ -243,7 +240,6 @@ export default function RegisterEventPage() {
 
       <div className="max-w-7xl mx-auto relative z-10">
         
-        {/* Header Layout */}
         <div className="mb-10 flex flex-col md:flex-row md:items-center justify-between gap-6 border-b-2 border-zinc-200 pb-8">
           <div className="flex items-center gap-5 md:gap-8">
             <div className="w-24 h-26 md:w-32 md:h-36 rounded-3xl bg-white shadow-lg border border-zinc-100 flex items-center justify-center shrink-0 overflow-hidden relative">
@@ -269,7 +265,6 @@ export default function RegisterEventPage() {
           </Link>
         </div>
 
-        {/* Mandatory Important Details Banner */}
         <div className="bg-[#FFF4E6] border-l-[6px] border-[#E32626] rounded-r-2xl shadow-sm mb-10 p-6 md:p-8 flex flex-col gap-6 relative overflow-hidden">
           <div className="flex items-center gap-3 text-[#E32626]">
             <AlertCircle className="w-7 h-7" />
@@ -300,7 +295,6 @@ export default function RegisterEventPage() {
           </div>
         </div>
 
-        {/* Form Registration */}
         <form onSubmit={handleSubmit} className="bg-transparent">
           
           <div className="flex items-center justify-between mb-6 px-2">
@@ -310,7 +304,6 @@ export default function RegisterEventPage() {
             </div>
           </div>
 
-          {/* Cards Container */}
           <div className="flex flex-col gap-6">
             <AnimatePresence>
               {participants.map((p, index) => (
@@ -321,8 +314,6 @@ export default function RegisterEventPage() {
                   exit={{ opacity: 0, scale: 0.95 }}
                   className="bg-white rounded-3xl border border-zinc-200 shadow-lg p-6 md:p-8 relative group"
                 >
-                  
-                  {/* Card Header & Delete Button */}
                   <div className="flex items-center justify-between border-b border-zinc-100 pb-6 mb-6">
                     <div className="flex items-center gap-4">
                       <div className="w-10 h-10 rounded-full bg-[#0F0E2E] text-white flex items-center justify-center font-black text-lg">
@@ -343,10 +334,7 @@ export default function RegisterEventPage() {
                     )}
                   </div>
 
-                  {/* Form Grid */}
                   <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    
-                    {/* CHANGE 3: Label updated to "School ID Number" */}
                     <div className="flex flex-col gap-2">
                       <label className="text-xs font-bold text-zinc-500 uppercase tracking-widest">School ID Number</label>
                       <input 
@@ -356,7 +344,6 @@ export default function RegisterEventPage() {
                         className="w-full bg-zinc-50 border border-zinc-200 rounded-xl px-4 py-3 text-[#050505] font-bold focus:outline-none focus:border-[#D4AF37] focus:ring-2 focus:ring-[#D4AF37]/20 transition-all" 
                       />
                     </div>
-
                     <div className="flex flex-col gap-2">
                       <label className="text-xs font-bold text-zinc-500 uppercase tracking-widest">Full Name</label>
                       <input 
@@ -366,7 +353,6 @@ export default function RegisterEventPage() {
                         className="w-full bg-zinc-50 border border-zinc-200 rounded-xl px-4 py-3 text-[#050505] font-bold focus:outline-none focus:border-[#D4AF37] focus:ring-2 focus:ring-[#D4AF37]/20 transition-all" 
                       />
                     </div>
-
                     <div className="flex flex-col gap-2">
                       <label className="text-xs font-bold text-zinc-500 uppercase tracking-widest">Class</label>
                       <CustomClassSelect 
@@ -374,7 +360,6 @@ export default function RegisterEventPage() {
                         onChange={(val) => handleUpdateParticipant(index, 'class', val)} 
                       />
                     </div>
-
                     <div className="flex flex-col gap-2">
                       <label className="text-xs font-bold text-zinc-500 uppercase tracking-widest">Mobile Number</label>
                       <input 
@@ -384,7 +369,6 @@ export default function RegisterEventPage() {
                         className="w-full bg-zinc-50 border border-zinc-200 rounded-xl px-4 py-3 text-[#050505] font-bold focus:outline-none focus:border-[#D4AF37] focus:ring-2 focus:ring-[#D4AF37]/20 transition-all" 
                       />
                     </div>
-
                     <div className="flex flex-col gap-2 lg:col-span-2">
                       <label className="text-xs font-bold text-zinc-500 uppercase tracking-widest">Email Address</label>
                       <input 
@@ -394,13 +378,11 @@ export default function RegisterEventPage() {
                         className="w-full bg-zinc-50 border border-zinc-200 rounded-xl px-4 py-3 text-[#050505] font-bold focus:outline-none focus:border-[#D4AF37] focus:ring-2 focus:ring-[#D4AF37]/20 transition-all" 
                       />
                     </div>
-
                   </div>
                 </motion.div>
               ))}
             </AnimatePresence>
 
-            {/* Add Another Student Button */}
             {participants.length < eventDetails.max && (
               <button 
                 type="button" 
@@ -416,10 +398,7 @@ export default function RegisterEventPage() {
             )}
           </div>
 
-          {/* --- CHANGE 1: REVISED SUBMIT FOOTER WITH RULES LINK --- */}
           <div className="mt-10 bg-white rounded-3xl p-6 md:p-8 border border-zinc-200 shadow-xl flex flex-col lg:flex-row items-center justify-between gap-8">
-            
-            {/* Rules Checkbox Area */}
             <label className="flex items-start md:items-center gap-4 cursor-pointer group max-w-2xl">
               <div className="relative flex items-center mt-1 md:mt-0 shrink-0">
                 <input 
@@ -445,7 +424,6 @@ export default function RegisterEventPage() {
               </p>
             </label>
 
-            {/* Submit Button */}
             <button 
               type="submit"
               disabled={isSubmitting || !agreedToRules}
@@ -469,5 +447,14 @@ export default function RegisterEventPage() {
 
       </div>
     </div>
+  );
+}
+
+// Wrap the main content in a Suspense boundary for Vercel
+export default function RegisterEventPage() {
+  return (
+    <Suspense fallback={<Loader onComplete={() => {}} />}>
+      <RegisterFormContent />
+    </Suspense>
   );
 }

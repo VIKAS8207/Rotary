@@ -203,7 +203,7 @@ export const Navbar = () => {
                     {eventOptions.map((opt, idx) => (
                       <Link 
                         key={idx} 
-                        href={`/register/${opt.slug}`} 
+                        href={`/register?event=${opt.slug}`} 
                         onClick={() => { setIsMobileMenuOpen(false); setIsMobileEventsOpen(false); }}
                         className="text-zinc-300 font-bold tracking-wide uppercase text-sm hover:text-[#D4AF37] transition-colors"
                       >
