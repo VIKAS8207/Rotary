@@ -51,8 +51,8 @@ export default function Home() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-              // RESTORED: fixed position to freeze background, and fixed height
-              className="fixed top-0 w-full h-[100dvh] bg-[#FAE8DF] overflow-hidden z-10 flex flex-col lg:flex-row items-center justify-center lg:justify-between" 
+              // FIXED: relative on mobile for normal scroll, fixed on lg screens for slide-up animation
+              className="relative lg:fixed top-0 w-full h-[100dvh] bg-[#FAE8DF] overflow-hidden z-10 flex flex-col lg:flex-row items-center justify-start lg:justify-between" 
             >
               
               {/* BACKGROUND EFFECTS */}
@@ -95,10 +95,10 @@ export default function Home() {
               </div>
 
               {/* --- TOP/LEFT COLUMN: TEXT & LOGOS --- */}
-              <div className="relative z-20 w-full lg:w-7/12 flex flex-col items-center justify-center px-6 lg:px-0 lg:pl-16 xl:pl-24 h-full mt-20">
+              <div className="relative z-20 w-full lg:w-7/12 flex flex-col items-center justify-center px-6 lg:px-0 lg:pl-16 xl:pl-24 h-[55vh] lg:h-full pt-6 lg:pt-0">
                 
                 {/* Responsive Rotary Logo (Centered) */}
-                <div className="relative w-[220px] sm:w-[280px] lg:w-[380px] h-[60px] sm:h-[80px] mb-6 lg:mb-2">
+                <div className="relative w-[180px] sm:w-[280px] lg:w-[380px] h-[50px] sm:h-[80px] mb-4 lg:mb-2">
                   <Image 
                     src={topImage} 
                     alt="Top Branding" 
@@ -108,8 +108,8 @@ export default function Home() {
                 </div>
 
                 {/* Responsive Main Title (Centered) */}
-                <div className="flex flex-col z-20 mb-8 lg:mb-6 w-full">
-                  <h1 className="text-[2.5rem] sm:text-[3.5rem] md:text-[4.5rem] lg:text-[4.5rem] xl:text-[5.5rem] font-black text-center text-[#0f3781] leading-[1.05] lg:leading-[0.95] tracking-tighter uppercase drop-shadow-sm">
+                <div className="flex flex-col z-20 mb-6 lg:mb-6 w-full">
+                  <h1 className="text-[2.2rem] sm:text-[3.5rem] md:text-[4.5rem] lg:text-[4.5rem] xl:text-[5.5rem] font-black text-center text-[#0f3781] leading-[1.05] lg:leading-[0.95] tracking-tighter uppercase drop-shadow-sm">
                     ROTARY CLUB OF <br className="hidden lg:block"/>
                     <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#BF953F] via-[#F7A523] to-[#B38728]">
                       RAIPUR COSMOPOLITAN
@@ -118,7 +118,7 @@ export default function Home() {
                 </div>
 
                 {/* Responsive MATS Logo (Centered) */}
-                <div className="relative w-[200px] sm:w-[250px] lg:w-[350px] h-[70px] sm:h-[90px] mb-8 lg:mb-4">
+                <div className="relative w-[160px] sm:w-[250px] lg:w-[350px] h-[55px] sm:h-[90px] mb-6 lg:mb-4">
                   <Image 
                     src={bottomImage} 
                     alt="Bottom Branding" 
@@ -128,19 +128,19 @@ export default function Home() {
                 </div>
 
                 {/* Presents Divider (Centered) */}
-                <div className="flex items-center justify-center gap-3 sm:gap-4 mb-8 lg:mb-4 w-full">
-                  <div className="h-[2px] w-12 sm:w-16 bg-[#050505]/40 rounded-full"></div>
-                  <span className="text-[#050505] text-xs sm:text-sm md:text-base font-bold tracking-widest uppercase">Presents</span>
-                  <div className="h-[2px] w-12 sm:w-16 bg-[#050505]/40 rounded-full"></div>
+                <div className="flex items-center justify-center gap-3 sm:gap-4 mb-6 lg:mb-4 w-full">
+                  <div className="h-[2px] w-10 sm:w-16 bg-[#050505]/40 rounded-full"></div>
+                  <span className="text-[#050505] text-[10px] sm:text-sm md:text-base font-bold tracking-widest uppercase">Presents</span>
+                  <div className="h-[2px] w-10 sm:w-16 bg-[#050505]/40 rounded-full"></div>
                 </div>
 
                 {/* Responsive Subtitle (Centered) */}
                 <div className="flex flex-col z-20 text-center w-full">
                   <h2 className="font-black leading-[1.2] lg:leading-[1.1]">
-                    <span className="text-[#050505] font-semibold text-xl sm:text-2xl md:text-3xl tracking-tight block mb-1 lg:mb-0">
+                    <span className="text-[#050505] font-semibold text-lg sm:text-2xl md:text-3xl tracking-tight block mb-1 lg:mb-0">
                       Chhattisgarh's Biggest
                     </span> 
-                    <span className="text-3xl sm:text-4xl md:text-5xl xl:text-[3rem] text-transparent bg-clip-text bg-gradient-to-r from-[#BF953F] via-[#F7A523] to-[#B38728] tracking-tighter">
+                    <span className="text-2xl sm:text-4xl md:text-5xl xl:text-[3rem] text-transparent bg-clip-text bg-gradient-to-r from-[#BF953F] via-[#F7A523] to-[#B38728] tracking-tighter">
                       Inter School Competition
                     </span>
                   </h2>
@@ -149,13 +149,13 @@ export default function Home() {
               </div>
 
               {/* --- BOTTOM/RIGHT COLUMN: CHARACTER IMAGE --- */}
-              <div className="hidden lg:block absolute bottom-0 right-[-2%] w-[55vw] max-w-[850px] h-[90vh] z-10 pointer-events-none">
+              <div className="absolute bottom-0 left-1/2 -translate-x-1/2 lg:left-auto lg:right-[-2%] lg:translate-x-0 w-[95vw] sm:w-[75vw] lg:w-[55vw] max-w-[500px] lg:max-w-[850px] h-[45vh] lg:h-[90vh] z-10 pointer-events-none">
                 <div className="relative w-full h-full">
                   <Image 
                     src={characterImg} 
                     alt="Main Character" 
                     fill 
-                    className="object-contain object-bottom object-right drop-shadow-2xl"
+                    className="object-contain object-bottom lg:object-right-bottom drop-shadow-2xl"
                     priority 
                   />
                 </div>
@@ -164,8 +164,8 @@ export default function Home() {
             </motion.div>
 
             {/* LOWER CONTENT SECTIONS */}
-            {/* RESTORED: mt-[100dvh] forces this section to start exactly below the frozen hero screen */}
-            <div className="relative z-20 mt-[100dvh] w-full flex flex-col bg-[#FFF9F2] shadow-[0_-10px_40px_rgba(0,0,0,0.15)]">
+            {/* FIXED: mt-0 on mobile for normal scrolling, mt-[100dvh] on large screens for slide-up animation */}
+            <div className="relative z-20 mt-0 lg:mt-[100dvh] w-full flex flex-col bg-[#FFF9F2] shadow-[0_-10px_40px_rgba(0,0,0,0.15)]">
               <EventDetails />
               <EventAssociations />
               <EventIndex />

@@ -22,10 +22,10 @@ export const Rules = () => {
   ];
 
   return (
-    <div className="relative w-full bg-[#FFF9F2] py-24 px-6 lg:px-12 flex justify-end items-center overflow-hidden min-h-[90vh]">
+    <div className="relative w-full bg-[#FFF9F2] pt-20 pb-0 lg:py-24 px-6 lg:px-12 flex flex-col lg:flex-row justify-end items-center overflow-hidden min-h-[90vh]">
       
-      {/* Character Image Anchored to Bottom Left */}
-      <div className="absolute left-[-5%] lg:left-40 bottom-30 w-[55vw] max-w-[650px] h-[100vh] z-10 pointer-events-none">
+      {/* DESKTOP VIEW: Character Image Anchored to Bottom Left */}
+      <div className="hidden lg:block absolute left-[-5%] lg:left-10 xl:left-40 bottom-0 w-[55vw] max-w-[650px] h-[95vh] z-10 pointer-events-none">
         <div className="relative w-full h-full">
           <Image 
             src={characterImg} 
@@ -37,7 +37,7 @@ export const Rules = () => {
       </div>
 
       {/* The "Paper" Note on the Right */}
-      <div className="relative z-20 w-full lg:w-7/12 max-w-4xl bg-[#FFFCF8] rounded-sm shadow-[0_20px_50px_rgba(0,0,0,0.15)] border border-zinc-200 p-8 md:p-14 lg:mr-50">
+      <div className="relative z-20 w-full lg:w-7/12 max-w-4xl bg-[#FFFCF8] rounded-sm shadow-[0_20px_50px_rgba(0,0,0,0.15)] border border-zinc-200 p-8 md:p-14 lg:mr-10 xl:mr-20">
         
         {/* Decorative Tape Element at the Top */}
         <div className="absolute top-0 left-1/2 -translate-x-1/2 -mt-4 w-32 h-8 bg-[#D4AF37]/30 shadow-sm rotate-[-2deg] backdrop-blur-sm"></div>
@@ -65,6 +65,18 @@ export const Rules = () => {
         </ul>
 
       </div>
+
+      {/* MOBILE VIEW: Character Image Below Rules */}
+      {/* Only visible on mobile/tablet (hidden on lg: screens) */}
+      <div className="block lg:hidden relative w-full h-[400px] sm:h-[500px] mt-10 pointer-events-none">
+        <Image 
+          src={characterImg} 
+          alt="Rules Character Mobile" 
+          fill 
+          className="object-contain object-bottom drop-shadow-2xl" 
+        />
+      </div>
+
     </div>
   );
 };

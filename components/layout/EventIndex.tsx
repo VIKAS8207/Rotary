@@ -4,6 +4,8 @@ import Image from 'next/image';
 import { Paperclip } from 'lucide-react'; 
 
 import characterImg from '@/assets/girl-side.png';
+// Import the main character specifically for the mobile view
+import mainCharacterImg from '@/assets/crepgirl.png'; 
 
 import icon1 from '@/assets/brain.png';
 import icon2 from '@/assets/arguing.png';
@@ -120,7 +122,20 @@ export const EventIndex = () => {
         </div>
 
         {/* 
-          🎛️ CONTROL 3: THE IMAGE (RIGHT COLUMN)
+          🎛️ NEW: MOBILE SPECIFIC IMAGE (Visible ONLY on Mobile/Tablets)
+          Displays the main character specifically at the bottom of the list on smaller screens.
+        */}
+        <div className="block lg:hidden relative w-full h-[350px] sm:h-[450px] mt-6 pointer-events-none">
+          <Image 
+            src={mainCharacterImg} 
+            alt="Main Character Mobile" 
+            fill 
+            className="object-contain object-bottom drop-shadow-2xl" 
+          />
+        </div>
+
+        {/* 
+          🎛️ CONTROL 3: THE IMAGE (RIGHT COLUMN) - (Visible ONLY on Desktop)
           - lg:col-span-5 means it takes up 5 out of 12 columns.
           - To shift the image further right, use `lg:translate-x-12` or `lg:translate-x-24`.
           - `object-right-bottom` anchors the image firmly to the bottom right corner of its column.
