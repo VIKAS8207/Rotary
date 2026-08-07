@@ -82,7 +82,6 @@ export const Navbar = () => {
         {/* DESKTOP: Left Navigation Links */}
         <div className="hidden lg:flex flex-1 items-center gap-8 text-sm font-bold tracking-widest text-white uppercase h-full">
           <Link href="/" className="hover:text-gray-300 transition-colors">Home</Link>
-          {/* UPDATED: Changed to anchor link /#rules */}
           <Link href="/rules" className="hover:text-gray-300 transition-colors">Rule & Regulations</Link>
           
           {userId && (
@@ -101,7 +100,7 @@ export const Navbar = () => {
               {eventOptions.map((opt, idx) => (
                 <Link 
                   key={idx} 
-                  href={`/register/${opt.slug}`} 
+                  href={`/register?event=${opt.slug}`} 
                   className="px-5 py-3 text-zinc-800 text-sm font-bold hover:bg-[#FFF9F2] hover:text-[#D4AF37] transition-colors"
                 >
                   {opt.name}
@@ -177,7 +176,6 @@ export const Navbar = () => {
               <Link href="/dashboard" onClick={() => setIsMobileMenuOpen(false)} className="text-[#D4AF37] font-bold tracking-widest uppercase text-lg">Dashboard</Link>
             )}
 
-            {/* UPDATED: Changed to anchor link /#rules */}
             <Link href="/rules" onClick={() => setIsMobileMenuOpen(false)} className="text-white font-bold tracking-widest uppercase text-lg">Event Rules</Link>
             
             {/* MOBILE EVENTS DROPDOWN */}
@@ -216,7 +214,6 @@ export const Navbar = () => {
             </div>
 
             <Link href="/timetable" onClick={() => setIsMobileMenuOpen(false)} className="text-white font-bold tracking-widest uppercase text-lg">Time Table</Link>
-            {/* About Us Link has been removed here as requested */}
             
             {userId ? (
               <button onClick={handleLogout} className="text-lg text-[#ef4444] font-bold uppercase tracking-widest mt-2">Logout</button>
